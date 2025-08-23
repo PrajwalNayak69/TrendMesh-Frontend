@@ -1,36 +1,130 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Semantic Explorer
+
+A Next.js 14 + TypeScript + TailwindCSS application for exploring semantic connections in knowledge.
+
+## Features
+
+- **SearchBar Component**: Responsive search with focus animations and navigation to explore page
+- **HotTopics Component**: Horizontal scroll cards with momentum pulse animations
+- **RecommendedTiles Component**: Grid layout with category badges and hover effects
+- **Explore Page**: Interactive mesh placeholder with query parameter support
+
+## Tech Stack
+
+- Next.js 14 (App Router)
+- TypeScript
+- TailwindCSS
+- Framer Motion (animations)
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+2. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+3. **Open your browser:**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── explore/
+│   │   └── page.tsx          # Explore page with query params
+│   ├── globals.css           # Global styles and animations
+│   ├── layout.tsx            # Root layout
+│   └── page.tsx              # Home page
+├── components/
+│   ├── HotTopics.tsx         # Hot topics horizontal scroll
+│   ├── RecommendedTiles.tsx  # Recommended content grid
+│   └── SearchBar.tsx         # Search input with animations
+├── data/
+│   └── mockData.ts           # Mock data for development
+└── types/
+    └── index.ts              # TypeScript interfaces
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features Details
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### SearchBar Component
+- Centered, responsive design
+- Focus animations (scale up + shadow)
+- Submits to `/explore?q=<term>`
+- Controlled input with validation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### HotTopics Component
+- Horizontal scroll on mobile
+- Momentum pulse animations based on topic heat
+- Click navigation to explore page
+- Progress bars for momentum visualization
 
-## Learn More
+### RecommendedTiles Component
+- Responsive grid layout (1/2/3 columns)
+- Color-coded category badges
+- Truncated descriptions
+- Hover animations and external link icons
 
-To learn more about Next.js, take a look at the following resources:
+### Explore Page
+- Reads query parameter `q`
+- Displays "Exploring: <query>" heading
+- Interactive mesh placeholder
+- Mock controls and related concepts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Development Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Mock Data
+The app currently uses mock data from `data/mockData.ts`. Replace these with actual API calls:
 
-## Deploy on Vercel
+```typescript
+// TODO: Replace with real API calls
+export const mockHotTopics: HotTopic[] = [...]
+export const mockRecommendedTiles: RecommendedTile[] = [...]
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Animations
+- Framer Motion for component animations
+- Custom CSS keyframes for momentum pulses
+- TailwindCSS utility classes for transitions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Responsive Design
+- Mobile-first approach
+- Horizontal scroll for topics on mobile
+- Responsive grid layouts
+- Touch-friendly click targets
+
+## Customization
+
+### Colors
+Modify the category color mapping in `RecommendedTiles.tsx`:
+
+```typescript
+const getCategoryColor = (category: string): string => {
+  const colorMap: { [key: string]: string } = {
+    'Health': 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300',
+    // Add more categories...
+  };
+  return colorMap[category] || 'bg-gray-100 text-gray-800';
+};
+```
+
+### Mock Data
+Update `data/mockData.ts` with your own topics and tiles.
+
+## Deployment
+
+Build for production:
+```bash
+npm run build
+npm start
+```
+
+## License
+
+MIT License - feel free to use this project as a foundation for your semantic exploration tools.

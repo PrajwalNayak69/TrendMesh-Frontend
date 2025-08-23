@@ -1,73 +1,41 @@
-'use client'
+'use client';
 
-import { useState } from 'react'
-import TrendCard from '../../components/TrendCard'
-
-type Trend = {
-  id: string | number;
-  name?: string;
-  title?: string;
-  tldr?: string;
-  text?: string;
-  source?: string;
-  timestamp?: string | number | Date;
-};
+import SearchBar from '../../components/SearchBar';
+import HotTopics from '../../components/HotTopics';
+import RecommendedTiles from '../../components/RecommendedTiles';
+import { mockHotTopics, mockRecommendedTiles } from '../../data/mockData';
 
 export default function HomePage() {
-  const [query, setQuery] = useState('')
-  const [trends, setTrends] = useState<Trend[]>([])
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
-
-  const handleSearch = async () => {
-    setLoading(true)
-    setError('')
-    try {
-      const res = await fetch(`http://localhost:8000/search/search?query=${encodeURIComponent(query)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query })
-      })
-      const data = await res.json()
-      setTrends(data.results)
-    } catch (err) {
-      setError('Failed to fetch trends. Please try again.')
-    } finally {
-      setLoading(false)
-    }
-  }
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-gray-100 px-4 py-8">
-      <div className="max-w-3xl mx-auto">
-        <h1 className="text-4xl font-extrabold mb-8 text-center tracking-tight bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">TrendMesh Explorer</h1>
-        <div className="flex flex-col sm:flex-row items-center gap-2 mb-10">
-          <input
-            className="flex-grow p-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg placeholder-gray-400 transition"
-            placeholder="Search a topic…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter') handleSearch() }}
-            autoFocus
-          />
-          <button
-            className="mt-2 sm:mt-0 sm:ml-2 px-6 py-3 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold shadow-lg transition disabled:opacity-50"
-            onClick={handleSearch}
-            disabled={loading || !query.trim()}
-          >
-            {loading ? 'Searching...' : 'Search'}
-          </button>
-        </div>
-        {error && <div className="mb-4 text-red-400 text-center">{error}</div>}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {trends.length === 0 && !loading && (
-            <div className="col-span-full text-center text-gray-400 text-lg">No trends to display. Try searching for something!</div>
-          )}
-          {trends.map((trend) => (
-            <TrendCard key={trend.id} trend={trend} />
-          ))}
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
+      {/* Hero Section */}
+      <div className="relative pt-16 pb-8 px-4">
+        <div className="container mx-auto text-center">
+          <h1 className="text-4xl md:text-6xl font-extrabold mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-teal-600 bg-clip-text text-transparent">
+            Semantic Explorer
+          </h1>
+          <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
+            Navigate the interconnected web of knowledge and discover insights 
+            through intelligent semantic search
+          </p>
+          
+          {/* SearchBar Component */}
+          <SearchBar />
         </div>
       </div>
+
+      {/* Hot Topics Section */}
+      <HotTopics topics={mockHotTopics} />
+
+      {/* Recommended Tiles Section */}
+      <RecommendedTiles tiles={mockRecommendedTiles} />
+
+      {/* Footer */}
+      <footer className="mt-16 py-8 border-t border-gray-200 dark:border-gray-700">
+        <div className="container mx-auto px-4 text-center text-gray-500 dark:text-gray-400">
+          <p>&copy; 2025 Semantic Explorer. Discover knowledge through connections.</p>
+        </div>
+      </footer>
     </div>
-  )
+  );
 }
